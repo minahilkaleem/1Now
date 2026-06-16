@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sara's Auto Rentals — Rent direct. Skip the markup.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0e1a; --ink2:#121829; --paper:#ffffff; --soft:#f5f6fb; --softer:#fafbff;
+    --mut:#67707f; --line:#e9ebf2;
+    --g1:#5b5bff; --g2:#19c2ff; --accent:#5b5bff; --amber:#f5a623; --green:#10b981;
+    --grad:linear-gradient(120deg,#5b5bff 0%,#19c2ff 100%);
+    --display:"Space Grotesk",-apple-system,system-ui,sans-serif;
+    --body:"Plus Jakarta Sans",-apple-system,system-ui,sans-serif;
+    --sh-sm:0 2px 10px rgba(13,20,40,.06);
+    --sh:0 18px 50px rgba(13,20,40,.10);
+    --sh-lg:0 30px 80px rgba(13,20,40,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .grad-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-1px;line-height:1.08}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:700;font-size:16px;
+    padding:15px 26px;border-radius:14px;border:none;cursor:pointer;transition:.2s;white-space:nowrap}
+  .btn-p{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(91,91,255,.4)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(91,91,255,.5)}
+  .btn-g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+  .btn-g:hover{background:rgba(255,255,255,.2)}
+  .btn-d{background:var(--ink);color:#fff}
+  .btn-d:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}
+  nav .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+  nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:19px;color:#fff;transition:.3s}
+  nav.scrolled .logo{color:var(--ink)}
+  .logo .mk{width:34px;height:34px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 6px 16px rgba(91,91,255,.45)}
+  .nlinks{display:flex;align-items:center;gap:30px}
+  .nlinks a{color:rgba(255,255,255,.85);font-weight:600;font-size:15px;transition:.2s}
+  nav.scrolled .nlinks a{color:var(--mut)}
+  .nlinks a:hover{color:#fff}nav.scrolled .nlinks a:hover{color:var(--ink)}
+  .nlinks .btn{padding:11px 20px;font-size:15px}
+  @media(max-width:820px){.nlinks a:not(.btn){display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;color:#fff}
+  .hero-bg{position:absolute;inset:0;background:
+    linear-gradient(105deg,rgba(8,11,22,.94) 0%,rgba(8,11,22,.72) 45%,rgba(8,11,22,.35) 100%),
+    url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;background-position:center}
+  .hero-glow{position:absolute;top:-15%;right:-5%;width:560px;height:560px;border-radius:50%;
+    background:radial-gradient(circle,rgba(91,91,255,.55),transparent 60%);filter:blur(20px)}
+  .hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:60px}
+  .hero-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(8px);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;margin-bottom:26px}
+  .hero-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .hero h1{font-size:clamp(42px,7vw,78px);font-weight:700;max-width:850px}
+  .hero p.lede{font-size:clamp(17px,2.2vw,22px);color:rgba(255,255,255,.82);max-width:560px;margin:24px 0 36px;line-height:1.55}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-cta .note{font-size:13px;color:rgba(255,255,255,.6);margin-left:4px}
+  /* floating rating card */
+  .float-card{position:absolute;right:24px;bottom:64px;z-index:3;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);border-radius:18px;padding:20px 22px;
+    width:265px;box-shadow:var(--sh-lg)}
+  .float-card .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .float-card .big{font-family:var(--display);font-size:34px;font-weight:700;line-height:1}
+  .float-card .stars{color:var(--amber);font-size:15px}
+  .float-card small{color:rgba(255,255,255,.7);font-size:12.5px}
+  .float-card .quote{font-size:13.5px;color:rgba(255,255,255,.92);border-top:1px solid rgba(255,255,255,.18);padding-top:12px;line-height:1.5}
+  @media(max-width:980px){.float-card{display:none}}
+
+  /* STATS */
+  .stats{background:var(--ink2);color:#fff;padding:0}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center;border-radius:0}
+  .stats .cell{padding:34px 14px;border-right:1px solid rgba(255,255,255,.08)}
+  .stats .cell:last-child{border-right:none}
+  .stats .num{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700}
+  .stats .lab{color:rgba(255,255,255,.6);font-size:13.5px;margin-top:4px}
+  @media(max-width:720px){.stats .grid{grid-template-columns:repeat(2,1fr)}.stats .cell:nth-child(2){border-right:none}.stats .cell{border-bottom:1px solid rgba(255,255,255,.08)}}
+
+  /* SECTION */
+  section{padding:96px 0}
+  .center{text-align:center;max-width:660px;margin:0 auto 56px}
+  .center h2{font-size:clamp(30px,4.5vw,46px);font-weight:700;margin:14px 0 0}
+  .center p{color:var(--mut);font-size:17px;margin-top:16px}
+
+  /* WHY / FEATURES */
+  .why{background:var(--softer)}
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;transition:.25s}
+  .fcard:hover{transform:translateY(-6px);box-shadow:var(--sh);border-color:transparent}
+  .fcard .ic{width:54px;height:54px;border-radius:15px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:20px;box-shadow:0 10px 24px rgba(91,91,255,.32)}
+  .fcard h3{font-size:21px;font-weight:600;margin-bottom:10px}
+  .fcard p{color:var(--mut);font-size:15px}
+  @media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+
+  /* SHOWCASE */
+  .showcase{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .showpics{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:160px 160px;gap:14px}
+  .showpics div{border-radius:18px;background-size:cover;background-position:center;box-shadow:var(--sh-sm)}
+  .showpics .tall{grid-row:span 2;height:auto}
+  .showtext h2{font-size:clamp(28px,4vw,42px);font-weight:700}
+  .showtext p{color:var(--mut);font-size:16px;margin:18px 0 24px}
+  .checks{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:30px}
+  .checks li{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15.5px}
+  .checks .ck{width:24px;height:24px;border-radius:50%;background:rgba(16,185,129,.14);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+  @media(max-width:880px){.showcase{grid-template-columns:1fr;gap:34px}}
+
+  /* REVIEWS */
+  .reviews{background:var(--soft)}
+  .rev-top{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px}
+  .allstar{display:inline-flex;align-items:center;gap:8px;background:#fff7e6;color:#9a6b00;border:1px solid #ffe2a8;font-weight:700;font-size:13px;padding:8px 15px;border-radius:999px}
+  .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--sh-sm);transition:.25s}
+  .rcard:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+  .rcard .stars{color:var(--amber);font-size:15px;margin-bottom:12px}
+  .rcard p{font-size:15px;color:#2a3342;line-height:1.6}
+  .rcard .who{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .who b{font-size:14.5px;display:block}
+  .who .v{font-size:12px;color:var(--green);font-weight:600}
+  .who .dt{font-size:12px;color:var(--mut);margin-left:auto}
+  @media(max-width:880px){.rgrid{grid-template-columns:1fr}}
+
+  /* PRICING */
+  .pricewrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .pricetext h2{font-size:clamp(28px,4vw,42px);font-weight:700}
+  .pricetext p{color:var(--mut);font-size:16px;margin-top:16px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--sh)}
+  .pcard .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+  .pcard .ph .d{font-family:var(--display);font-size:38px;font-weight:700}
+  .prow{display:flex;justify-content:space-between;font-size:15px;padding:12px 0;border-bottom:1px dashed var(--line);color:#36404f}
+  .prow.free{color:var(--green);font-weight:700}
+  .prow.tot{border-bottom:none;font-weight:800;font-size:18px;font-family:var(--display);padding-top:16px}
+  .save{display:flex;align-items:center;gap:10px;background:rgba(16,185,129,.08);color:#0a6e51;border-radius:12px;padding:13px 15px;font-size:13.5px;margin:16px 0 22px}
+  @media(max-width:880px){.pricewrap{grid-template-columns:1fr;gap:30px}}
+
+  /* HOST */
+  .host{background:var(--softer)}
+  .hostcard{display:flex;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:var(--sh);max-width:820px;margin:0 auto}
+  .hostcard .pic{width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#ff8a3d,#ff5c7c);color:#fff;font-family:var(--display);font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .hostcard h3{font-size:22px;font-weight:600}
+  .hostcard .role{color:var(--accent);font-weight:600;font-size:14px;margin:2px 0 10px}
+  .hostcard p{color:var(--mut);font-size:15px}
+  @media(max-width:680px){.hostcard{flex-direction:column;text-align:center;padding:28px}}
+
+  /* FINAL CTA */
+  .cta{position:relative;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:110px 0}
+  .cta-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(91,91,255,.4),transparent 55%)}
+  .cta .wrap{position:relative;z-index:2}
+  .cta h2{font-size:clamp(34px,5vw,56px);font-weight:700;max-width:680px;margin:0 auto}
+  .cta p{color:rgba(255,255,255,.75);font-size:18px;margin:20px auto 34px;max-width:520px}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.08);padding:30px 0;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* AI WIDGET */
+  .help-fab{position:fixed;right:24px;bottom:24px;z-index:100;background:var(--grad);color:#fff;border:none;
+    border-radius:999px;padding:15px 22px;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;
+    box-shadow:0 14px 36px rgba(91,91,255,.5);display:flex;align-items:center;gap:9px;transition:.2s}
+  .help-fab:hover{transform:translateY(-3px) scale(1.03)}
+  .help-fab .pulse{width:9px;height:9px;border-radius:50%;background:#7dffb0;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,255,176,.6)}70%{box-shadow:0 0 0 9px rgba(125,255,176,0)}100%{box-shadow:0 0 0 0 rgba(125,255,176,0)}}
+  .chat{position:fixed;right:24px;bottom:24px;z-index:101;width:380px;max-width:calc(100vw - 30px);height:560px;max-height:calc(100vh - 44px);
+    background:#fff;border-radius:22px;box-shadow:var(--sh-lg);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+  .chat.open{display:flex;animation:slideup .3s ease}
+  @keyframes slideup{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .chat-head{background:var(--grad);color:#fff;padding:17px 20px;display:flex;align-items:center;gap:12px}
+  .chat-head .ava{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .chat-head b{font-size:15.5px;font-family:var(--display)}
+  .chat-head small{display:block;font-size:11.5px;opacity:.92}
+  .chat-head .x{margin-left:auto;cursor:pointer;font-size:22px;background:none;border:none;color:#fff;opacity:.9}
+  .chat-body{flex:1;overflow-y:auto;padding:18px;background:var(--softer);display:flex;flex-direction:column;gap:11px}
+  .msg{max-width:84%;padding:11px 14px;border-radius:15px;font-size:14px;line-height:1.5}
+  .msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;box-shadow:var(--sh-sm)}
+  .msg.me{background:var(--grad);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+  .typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 15px;display:none}
+  .typing span{display:inline-block;width:6px;height:6px;margin:0 1.5px;background:#9aa3b2;border-radius:50%;animation:bounce 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+  .quick{padding:13px;border-top:1px solid var(--line);background:#fff;display:flex;flex-wrap:wrap;gap:8px}
+  .quick button{background:#eef0ff;color:var(--accent);border:1px solid #dcdfff;border-radius:999px;padding:9px 14px;font-family:var(--body);font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+  .quick button:hover{background:var(--grad);color:#fff;border-color:transparent}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav"><div class="wrap bar">
+  <a class="logo"><span class="mk">S</span> Sara's Auto Rentals</a>
+  <div class="nlinks">
+    <a href="#why">Why direct</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#pricing">Pricing</a>
+    <button class="btn btn-p" onclick="document.getElementById('pricing').scrollIntoView()">Book now</button>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <span class="hero-pill"><span class="dot"></span> 24/7 support · Insured · 312 trips at 4.9★</span>
+    <h1>Rent the car. <span class="grad-txt">Skip the middleman.</span></h1>
+    <p class="lede">Book Sara's Tesla Model 3 directly — same insurance, real reviews, instant 24/7 help. No marketplace, no 25% markup. Just a better price and a real human behind it.</p>
+    <div class="hero-cta">
+      <button class="btn btn-p" onclick="document.getElementById('pricing').scrollIntoView()">Reserve from $89/day →</button>
+      <button class="btn btn-g" onclick="openChat()">💬 Ask anything, 24/7</button>
+      <span class="note">No account needed · free cancellation 48h</span>
+    </div>
+  </div>
+  <div class="float-card">
+    <div class="top">
+      <div class="big">4.9</div>
+      <div><div class="stars">★★★★★</div><small>312 verified trips</small></div>
+    </div>
+    <div class="quote">“Smoother than any airport counter. Got a reply at 11pm in two minutes.” — Devon L.</div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats"><div class="wrap"><div class="grid">
+  <div class="cell"><div class="num grad-txt">4.9★</div><div class="lab">Average rating</div></div>
+  <div class="cell"><div class="num grad-txt">312</div><div class="lab">Trips completed</div></div>
+  <div class="cell"><div class="num grad-txt">~10 min</div><div class="lab">Avg reply time</div></div>
+  <div class="cell"><div class="num grad-txt">$0</div><div class="lab">Marketplace fees</div></div>
+</div></div></div>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Why book direct</span>
+      <h2>Everything the big app gave you — minus the markup.</h2>
+      <p>Booking direct doesn't mean booking risky. You get the same protection and better support, at a fairer price.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fcard">
+        <div class="ic">🛡️</div>
+        <h3>Insured &amp; protected</h3>
+        <p>Every trip is covered by commercial rental insurance, with a fully refundable deposit that's released the moment you return the car.</p>
+      </div>
+      <div class="fcard">
+        <div class="ic">🔒</div>
+        <h3>Bank-grade payments</h3>
+        <p>Checkout runs on encrypted Stripe — the same processor trusted by millions of businesses. Your card never touches this site.</p>
+      </div>
+      <div class="fcard">
+        <div class="ic">💬</div>
+        <h3>24/7 instant help</h3>
+        <p>Locked out, running late, charging question? Our AI assistant answers in seconds, any hour, and loops in Sara when it matters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section>
+  <div class="wrap showcase">
+    <div class="showpics">
+      <div class="tall" style="background-image:url('https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=600&q=70')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1536700503339-1e4b06520771?auto=format&fit=crop&w=400&q=70')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=400&q=70')"></div>
+    </div>
+    <div class="showtext">
+      <span class="eyebrow">The car</span>
+      <h2>2023 Tesla Model 3 Long Range</h2>
+      <p>Whisper-quiet, 320 miles of range, full Autopilot, and detailed before every trip. Free pickup at Austin-Bergstrom.</p>
+      <ul class="checks">
+        <li><span class="ck">✓</span> Unlimited miles within Texas</li>
+        <li><span class="ck">✓</span> Free Supercharging credit included</li>
+        <li><span class="ck">✓</span> Contactless digital pickup &amp; return</li>
+        <li><span class="ck">✓</span> Cleaned &amp; sanitized before every rental</li>
+      </ul>
+      <button class="btn btn-d" onclick="document.getElementById('pricing').scrollIntoView()">See pricing →</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Trusted by renters</span>
+      <div class="rev-top"><h2>4.9 out of 5</h2><span class="allstar">🏆 All-Star Host</span></div>
+      <p>Real reviews carried over from Sara's Turo profile — the reputation she already earned, now on her own site.</p>
+    </div>
+    <div class="rgrid">
+      <div class="rcard">
+        <div class="stars">★★★★★</div>
+        <p>“Booked the Model 3 for a weekend in the Hill Country. Spotless, fully charged, and Sara texted me the gate code before I even asked. Way smoother than the airport counter.”</p>
+        <div class="who"><div class="avatar">MJ</div><div><b>Marcus J.</b><span class="v">✓ Verified trip</span></div><span class="dt">2 weeks ago</span></div>
+      </div>
+      <div class="rcard">
+        <div class="stars">★★★★★</div>
+        <p>“First time booking direct instead of through an app and I was a little nervous — but the deposit was clearly refundable and pickup took five minutes. Would 100% do it again.”</p>
+        <div class="who"><div class="avatar">PR</div><div><b>Priya R.</b><span class="v">✓ Verified trip</span></div><span class="dt">1 month ago</span></div>
+      </div>
+      <div class="rcard">
+        <div class="stars">★★★★★</div>
+        <p>“Had a question at 11pm about the charger and got an answer in two minutes from the help chat. That alone made me trust booking here.”</p>
+        <div class="who"><div class="avatar">DL</div><div><b>Devon L.</b><span class="v">✓ Verified trip</span></div><span class="dt">1 month ago</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap pricewrap">
+    <div class="pricetext">
+      <span class="eyebrow">Transparent pricing</span>
+      <h2>What you see is what you pay.</h2>
+      <p>No service fees, no surprise charges, no marketplace cut. The deposit is fully refundable and comes straight back after your trip.</p>
+      <button class="btn btn-p" onclick="openChat(true)">Reserve &amp; verify in 2 min →</button>
+    </div>
+    <div class="pcard">
+      <div class="ph"><span>Total estimate</span><span class="d">$565</span></div>
+      <div class="prow"><span>$89 × 3 days</span><span>$267.00</span></div>
+      <div class="prow"><span>Cleaning &amp; prep</span><span>$25.00</span></div>
+      <div class="prow"><span>Taxes</span><span>$23.40</span></div>
+      <div class="prow free"><span>Marketplace fee</span><span>$0.00</span></div>
+      <div class="prow"><span>Refundable deposit</span><span>$250.00</span></div>
+      <div class="prow tot"><span>Due today</span><span>$565.40</span></div>
+      <div class="save">💸 <span>Booking direct saves you ~<b>$79</b> in marketplace markup on this trip — and Sara keeps her customer.</span></div>
+      <button class="btn btn-p" style="width:100%;justify-content:center" onclick="openChat(true)">Reserve this car</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOST -->
+<section class="host">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">A real person, not a platform</span><h2>Meet your host</h2></div>
+    <div class="hostcard">
+      <div class="pic">S</div>
+      <div>
+        <h3>Sara M.</h3>
+        <div class="role">Hosting since 2019 · Austin, TX</div>
+        <p>Sara runs a small fleet of 14 EVs and sedans, with a 4.9★ across 312 trips and replies that land in about 10 minutes. “I treat every renter like a repeat customer — because most of them are. Booking direct just means more of your money stays with the person actually taking care of you.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="cta">
+  <div class="cta-glow"></div>
+  <div class="wrap">
+    <h2>Your next trip, <span class="grad-txt">at the right price.</span></h2>
+    <p>Same car, same insurance, real reviews — minus the marketplace fee. Reserve in two minutes; Sara confirms within the hour.</p>
+    <button class="btn btn-p" onclick="document.getElementById('pricing').scrollIntoView()">Reserve from $89/day →</button>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <span>© 2026 Sara's Auto Rentals · Direct booking powered by 1Now</span>
+  <span>Demo concept · 1Now is not affiliated with Turo</span>
+</div></footer>
+
+<!-- AI WIDGET -->
+<button class="help-fab" id="fab" onclick="openChat()"><span class="pulse"></span>💬 Need help?</button>
+<div class="chat" id="chat">
+  <div class="chat-head">
+    <div class="ava">🤖</div>
+    <div><b>Ava · 1Now Assistant</b><small>● Online · replies instantly, 24/7</small></div>
+    <button class="x" onclick="closeChat()">×</button>
+  </div>
+  <div class="chat-body" id="cbody"><div class="typing" id="typing"><span></span><span></span><span></span></div></div>
+  <div class="quick" id="quick"></div>
+</div>
+
+<script>
+  // nav scroll state
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+  // chat
+  const chat=document.getElementById('chat'),fab=document.getElementById('fab'),
+        cbody=document.getElementById('cbody'),typing=document.getElementById('typing'),quick=document.getElementById('quick');
+  let greeted=false;
+  function openChat(book){chat.classList.add('open');fab.style.display='none';
+    if(!greeted){greeted=true;setTimeout(()=>flow('greet'),250);}
+    if(book){setTimeout(()=>{userSays("I want to reserve the Model 3");quick.innerHTML='';flow('reserve');},500);}}
+  function closeChat(){chat.classList.remove('open');fab.style.display='flex';}
+  function bot(t){const d=document.createElement('div');d.className='msg bot';d.innerHTML=t;cbody.insertBefore(d,typing);sc();}
+  function userSays(t){const d=document.createElement('div');d.className='msg me';d.textContent=t;cbody.insertBefore(d,typing);sc();}
+  function sc(){cbody.scrollTop=cbody.scrollHeight;}
+  function setQuick(o){quick.innerHTML='';o.forEach(x=>{const b=document.createElement('button');b.textContent=x.label;
+    b.onclick=()=>{userSays(x.label);quick.innerHTML='';flow(x.go);};quick.appendChild(b);});}
+  function say(lines,next){let i=0;(function step(){if(i>=lines.length){if(next)next();return;}
+    typing.style.display='block';sc();
+    setTimeout(()=>{typing.style.display='none';bot(lines[i]);i++;step();},700+Math.min(lines[i].length*13,1100));})();}
+  const flows={
+    greet(){say(["Hi! I'm <b>Ava</b>, Sara's 24/7 assistant 👋","I can help with bookings, lockouts, or anything during your trip. What's up?"],
+      ()=>setQuick([{label:"🔑 I'm locked out",go:"lockout"},{label:"🚗 Reserve the Model 3",go:"reserve"},{label:"💥 Report damage",go:"damage"},{label:"❓ Is booking direct safe?",go:"safe"}]));},
+    lockout(){say(["No problem — I'll get you back in under a minute. You're in the <b>2023 Model 3</b> on your active trip, right? ✅",
+      "I've just sent a fresh digital unlock code to your phone: <b>4827</b>.",
+      "Open the booking text → tap <b>Unlock</b>, or key in 4827 on the door pad. The car will chime and unlock.",
+      "You're all set 🎉 I've logged it and given Sara a heads-up. Anything else?"],
+      ()=>setQuick([{label:"That worked, thanks!",go:"done"},{label:"Still stuck",go:"escalate"}]));},
+    escalate(){say(["Sorry about that — connecting you to Sara on a priority line right now ☎️","She's been notified and usually answers within 2 minutes, day or night."],()=>setQuick([{label:"Back to start",go:"greet"}]));},
+    reserve(){say(["Great choice! The Model 3 is <b>$89/day</b>, and booking direct skips the 25% marketplace fee 🎉",
+      "To confirm I just need three quick things, all here in chat:",
+      "1️⃣ A photo of your license  2️⃣ Proof of insurance (or add ours for $13/day)  3️⃣ A refundable $250 deposit hold.",
+      "Most renters finish in ~2 minutes. Start with your license?"],
+      ()=>setQuick([{label:"📸 Upload my license",go:"verify"},{label:"Is the deposit refundable?",go:"deposit"}]));},
+    verify(){say(["Got it 📸","Verifying… checking the license is valid and matches your booking name…","✅ <b>Verified!</b> You're cleared to drive. Last step is the deposit and you're booked."],()=>setQuick([{label:"Place $250 deposit",go:"deposit"}]));},
+    deposit(){say(["Yes — the <b>$250 deposit is fully refundable</b>. It's just a hold, released the moment you return the car undamaged.","Placing the secure hold via Stripe… 🔒","🎉 <b>You're booked!</b> Confirmation and pickup details are on the way. Sara keeps 100% — no marketplace cut."],()=>setQuick([{label:"Awesome, thanks!",go:"done"}]));},
+    damage(){say(["I'm sorry that happened — let's stay calm. Is everyone safe? 🙏","Please snap 3–4 photos of the damage right where you are.","Logged ✅ I've opened a claim, attached your photos, and notified Sara and the insurer. No endless email chains — it's all tracked here.","You'll get next steps within the hour."],()=>setQuick([{label:"That's all, thanks",go:"done"}]));},
+    safe(){say(["Totally fair to ask 🙂 Here's why booking direct here is safe:","🛡️ Every trip is insured and your deposit is fully refundable.<br>🔒 Payment runs on encrypted Stripe — your card never touches this site.<br>⭐ Sara has 312 verified trips at 4.9★, carried over from Turo.<br>💬 And I'm here 24/7 if anything goes sideways.","Want to go ahead and reserve?"],()=>setQuick([{label:"Yes, reserve it",go:"reserve"},{label:"Maybe later",go:"done"}]));},
+    done(){say(["Anytime — enjoy the drive! 🚗💨 I'm one tap away, 24/7."],()=>setQuick([{label:"Start over",go:"greet"}]));},
+  };
+  function flow(n){(flows[n]||flows.greet)();}
+</script>
+</body>
+</html>
